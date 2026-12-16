@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  /* surface: warm bone chart paper */
+  --color-bone: #f4f2ed;
+  --color-paper: #fbfaf7;
+  --color-rule: #ddd8cc;
+  --color-rule-soft: #e8e4da;
+
+  /* anchor: clinical indigo — the ink of a hospital chart stamp */
+  --color-ink: #1b2a5b;
+  --color-ink-deep: #0e1730;
+  --color-ink-mid: #2e4490;
+  --color-ink-tint: #8792c4;
+  --color-ink-wash: #e6e8f1;
+
+  /* tinted neutral: warm grey-olive, never pure grey */
+  --color-graphite: #6b6a63;
+  --color-graphite-soft: #97968c;
+
+  /* single accent: vitals signal */
+  --color-signal: #e4572e;
+  --color-signal-deep: #b93d1a;
+  --color-mint: #dce6df;
+  --color-mint-deep: #3f6b52;
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink-deep);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    font-synthesis-weight: none;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Micro-label: the one label style in the system                   */
+/* ---------------------------------------------------------------- */
+.microlabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ---------------------------------------------------------------- */
+/* Chart paper: faint 4px baseline grid                              */
+/* ---------------------------------------------------------------- */
+.chartgrid {
+  background-image:
+    linear-gradient(to right, rgba(27, 42, 91, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 42, 91, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.chartgrid-tight {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(27, 42, 91, 0.05) 1px,
+    transparent 1px
+  );
+  background-size: 100% 28px;
+}
+
+.hairline {
+  border-color: var(--color-rule);
+}
+
+/* perforated edge, like a printed chart strip */
+.perforated {
+  background-image: radial-gradient(
+    circle at 6px 50%,
+    var(--color-rule) 0 2px,
+    transparent 2px
+  );
+  background-size: 12px 12px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Console: the dark instrument face                                 */
+/* ---------------------------------------------------------------- */
+.console {
+  background-color: var(--color-ink-deep);
+  color: #e8eaf2;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.028) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(
+      120% 90% at 70% 0%,
+      rgba(46, 68, 144, 0.5) 0%,
+      transparent 60%
+    );
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* ---------------------------------------------------------------- */
+/* Motion: machined, never bouncy                                    */
+/* ---------------------------------------------------------------- */
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.draw-rule {
+  transform-origin: left center;
+  animation: draw-rule 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes blip {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+.blip {
+  animation: blip 1.4s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* scrollbars inside the console */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(135, 146, 196, 0.4);
+  border-radius: 0;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
